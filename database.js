@@ -1,27 +1,8 @@
+const { DatabaseSync } = require('node:sqlite');
 const { mkdirSync, readFileSync } = require('node:fs');
 const path = require('node:path');
 
 async function openDatabase() {
-  if (process.env.TURSO_DATABASE_URL) {
-    const { createClient } = require('@libsql/client/web');
-    const client = createClient({url: process.env.TURSO_DATABASE_URL, authToken: process.env.TURSO_AUTH_TOKEN});
-    // Schema and seed are applied once by scripts/init-cloud.js before deployment.
-    return {
-      prepare(sql) {
-        return {
-          async all(...args) { return (await client.execute({sql, args})).rows; },
-          async get(...args) { return (await client.execute({sql, args})).rows[0]; },
-          async run(...args) {
-            const result = await client.execute({sql, args});
-            return {changes: result.rowsAffected, lastInsertRowid: result.lastInsertRowid};
-          }
-        };
-      },
-      close() { client.close(); }
-    };
-  }
-  if (process.env.NETLIFY) throw new Error('Для хостинга задайте TURSO_DATABASE_URL и TURSO_AUTH_TOKEN.');
-  const { DatabaseSync } = require('node:sqlite');
   const filename = path.resolve(__dirname, process.env.DB_PATH || 'data/catalog.sqlite');
   mkdirSync(path.dirname(filename), { recursive: true });
   const database = new DatabaseSync(filename);

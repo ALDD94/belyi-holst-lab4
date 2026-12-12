@@ -8,12 +8,9 @@
   },
   "scripts": {
     "start": "node server.js",
-    "init:cloud": "node scripts/init-cloud.js",
     "dev": "node server.js"
   },
   "dependencies": {
-    "express": "5.1.0",
-    "@libsql/client": "0.18.0",
-    "serverless-http": "3.2.0"
+    "express": "5.1.0"
   }
 }
