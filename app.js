@@ -24,7 +24,7 @@ app.use('/api', (request, response, next) => {
     response.set('Access-Control-Allow-Origin', origin);
   }
   response.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-  response.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  response.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Catalog-Key');
   if (request.method === 'OPTIONS') {
     return response.sendStatus(204);
   }
@@ -33,8 +33,8 @@ app.use('/api', (request, response, next) => {
 app.use('/api', express.json({ limit: '16kb' }));
 
 function requireAdmin(request, response, next) {
-  const expected = Buffer.from('Bearer ' + token);
-  const received = Buffer.from(request.get('Authorization') || '');
+  const expected = Buffer.from(token);
+  const received = Buffer.from(request.get('X-Catalog-Key') || (request.get('Authorization') || '').replace(/^Bearer /, ''));
   if (received.length !== expected.length || !timingSafeEqual(received, expected)) {
     response.set('WWW-Authenticate', 'Bearer');
     return response.status(401).json({ error: 'Для изменения каталога нужен ключ администратора.' });

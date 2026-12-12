@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   async function api(url, method = 'GET', body) {
     const options = { method, headers: {} };
-    if (method !== 'GET') options.headers.Authorization = 'Bearer ' + key.value.trim();
+    if (method !== 'GET') options.headers['X-Catalog-Key'] = key.value.trim();
     if (body !== undefined) {
       options.headers['Content-Type'] = 'application/json';
       options.body = JSON.stringify(body);

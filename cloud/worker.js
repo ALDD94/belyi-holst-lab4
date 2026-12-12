@@ -28,8 +28,8 @@ function json(data, status = 200, headers = {}) {
 async function authorized(request, env) {
   if (!env.ADMIN_TOKEN || env.ADMIN_TOKEN.length < 24) return false;
   const encode = new TextEncoder();
-  const actual = new Uint8Array(await crypto.subtle.digest('SHA-256', encode.encode(request.headers.get('Authorization') || '')));
-  const expected = new Uint8Array(await crypto.subtle.digest('SHA-256', encode.encode('Bearer ' + env.ADMIN_TOKEN)));
+  const actual = new Uint8Array(await crypto.subtle.digest('SHA-256', encode.encode(request.headers.get('X-Catalog-Key') || '')));
+  const expected = new Uint8Array(await crypto.subtle.digest('SHA-256', encode.encode(env.ADMIN_TOKEN)));
   let difference = 0;
   for (let i=0;i<expected.length;i++) difference |= actual[i] ^ expected[i];
   return difference === 0;
@@ -104,7 +104,7 @@ export default {
   async fetch(request,env) {
     const origin=request.headers.get('Origin');
     const allowed=new Set((env.CORS_ORIGINS || 'https://aldd94.github.io').split(',').map(value=>value.trim()));
-    const headers={'Vary':'Origin','Access-Control-Allow-Methods':'GET, POST, PUT, DELETE, OPTIONS','Access-Control-Allow-Headers':'Content-Type, Authorization','Cache-Control':'no-store'};
+    const headers={'Vary':'Origin','Access-Control-Allow-Methods':'GET, POST, PUT, DELETE, OPTIONS','Access-Control-Allow-Headers':'Content-Type, X-Catalog-Key','Cache-Control':'no-store'};
     if (origin && !allowed.has(origin)) return json({error:'Источник запроса не разрешён.'},403,headers);
     if (origin) headers['Access-Control-Allow-Origin']=origin;
     if (request.method==='OPTIONS') return new Response(null,{status:204,headers});
