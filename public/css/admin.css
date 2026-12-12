@@ -1,0 +1,27 @@
+.admin-main { padding-top: 48px; padding-bottom: 72px; }
+.admin-main h1 { font-size: clamp(30px, 5vw, 48px); margin-bottom: 28px; }
+.admin-key { display: grid; gap: 8px; max-width: 620px; }
+.admin-main input, .admin-main textarea, .admin-main select {
+  width: 100%; min-height: 46px; border: 1px solid #c9c9c9;
+  border-radius: 10px; padding: 10px 12px; font: inherit; background: white;
+}
+#admin-status { min-height: 28px; margin: 20px 0; overflow-wrap: anywhere; }
+.admin-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+.admin-form { display: grid; align-content: start; gap: 16px; }
+.admin-form h2 { font-size: 25px; }
+.admin-form label { display: grid; gap: 7px; }
+.admin-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.admin-item { padding: 20px 0; border-bottom: 1px solid #d9d9d9; }
+.admin-item h3 { margin: 0 0 8px; font-size: 20px; overflow-wrap: anywhere; }
+.admin-item p { margin-bottom: 12px; overflow-wrap: anywhere; }
+.admin-item button { min-height: 44px; }
+.admin-item .button { padding: 10px 14px; }
+.product-details { margin-top: 12px; display: block; min-height: 44px; }
+dialog { max-width: min(520px, calc(100vw - 32px)); border: 0; border-radius: 18px; padding: 28px; }
+dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+dialog h2 { font-size: 28px; margin-bottom: 16px; }
+dialog p { margin-bottom: 18px; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .admin-layout { grid-template-columns: 1fr; }
+  .admin-main { padding-top: 28px; }
+}

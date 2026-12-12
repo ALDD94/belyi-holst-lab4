@@ -1,0 +1,19 @@
+{
+  "name": "belyi-holst-lab4",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Белый холст — каталог с REST API и SQLite",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "init:cloud": "node scripts/init-cloud.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "5.1.0",
+    "@libsql/client": "0.18.0",
+    "serverless-http": "3.2.0"
+  }
+}
